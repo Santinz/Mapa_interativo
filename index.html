@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mapa Interativo do Maranhão</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    #map {
+      height: 600px;
+      width: 800px;
+      margin: 0 auto;
+      border: 2px solid #004085;
+    }
+    #pin-form {
+      position: fixed;
+      top: 20%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: white;
+      border: 2px solid #004085;
+      padding: 15px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.3);
+      z-index: 1000;
+      width: 300px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <h1 style="text-align:center;">Mapa Interativo do Maranhão</h1>
+  <div id="map"></div>
+
+  <div style="text-align:center; margin: 10px;">
+    <button id="export-pins-btn">Exportar Pins</button>
+    <button id="import-pins-btn">Importar Pins</button>
+    <input type="file" id="import-pins-file" accept="application/json" style="display:none;" />
+  </div>
+
+  <div id="pin-form">
+    <h2>Adicionar Pin</h2>
+    <label for="pin-name">Nome Local:</label><br />
+    <input type="text" id="pin-name" /><br />
+    <label for="pin-blue-economy">Tipo de Economia Azul:</label><br />
+    <input type="text" id="pin-blue-economy" /><br />
+    <label for="pin-description">Descrição:</label><br />
+    <textarea id="pin-description" rows="3"></textarea><br />
+    <label for="pin-image">Imagem (upload):</label><br />
+    <input type="file" id="pin-image" accept="image/*" /><br />
+    <button id="add-pin-btn">Adicionar Pin</button>
+    <button id="cancel-pin-btn">Cancelar</button>
+  </div>
+  
+  <!-- Modal lateral para exibir detalhes do pin -->
+  <div id="pin-details-modal" style="display:none; position: fixed; top: 0; right: 0; width: 350px; height: 100%; background: white; border-left: 2px solid #004085; padding: 15px; overflow-y: auto; z-index: 1100;">
+    <button id="close-pin-details" style="float: right; margin-bottom: 10px;">Fechar</button>
+    <h2>Detalhes do Local</h2>
+    <div id="pin-details-content"></div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f8f9fa;
+  color: #212529;
+  margin: 20px;
+}
+
+#pin-form textarea,
+#pin-form input[type="text"] {
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 10px;
+}
+
+#pin-form button {
+  margin-right: 10px;
+  padding: 5px 10px;
+  cursor: pointer;
+}
